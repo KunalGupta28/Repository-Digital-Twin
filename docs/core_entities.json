@@ -1,0 +1,1569 @@
+[
+  {
+    "type": "File",
+    "id": "reference/click/src/click/core.py",
+    "properties": {
+      "path": "reference/click/src/click/core.py",
+      "size_bytes": 143959
+    }
+  },
+  {
+    "type": "Class",
+    "id": "reference/click/src/click/core.py::ParameterSource",
+    "properties": {
+      "name": "ParameterSource",
+      "start_line": 169,
+      "end_line": 205
+    }
+  },
+  {
+    "type": "Class",
+    "id": "reference/click/src/click/core.py::_BaseCommand",
+    "properties": {
+      "name": "_BaseCommand",
+      "start_line": 1636,
+      "end_line": 1640
+    }
+  },
+  {
+    "type": "Class",
+    "id": "reference/click/src/click/core.py::Command",
+    "properties": {
+      "name": "Command",
+      "start_line": 960,
+      "end_line": 1625
+    }
+  },
+  {
+    "type": "Class",
+    "id": "reference/click/src/click/core.py::_MultiCommand",
+    "properties": {
+      "name": "_MultiCommand",
+      "start_line": 2106,
+      "end_line": 2110
+    }
+  },
+  {
+    "type": "Class",
+    "id": "reference/click/src/click/core.py::Option",
+    "properties": {
+      "name": "Option",
+      "start_line": 2847,
+      "end_line": 3584
+    }
+  },
+  {
+    "type": "Class",
+    "id": "reference/click/src/click/core.py::Context",
+    "properties": {
+      "name": "Context",
+      "start_line": 208,
+      "end_line": 957
+    }
+  },
+  {
+    "type": "Class",
+    "id": "reference/click/src/click/core.py::_FakeSubclassCheck",
+    "properties": {
+      "name": "_FakeSubclassCheck",
+      "start_line": 1628,
+      "end_line": 1633
+    }
+  },
+  {
+    "type": "Class",
+    "id": "reference/click/src/click/core.py::Group",
+    "properties": {
+      "name": "Group",
+      "start_line": 1643,
+      "end_line": 2103
+    }
+  },
+  {
+    "type": "Class",
+    "id": "reference/click/src/click/core.py::CommandCollection",
+    "properties": {
+      "name": "CommandCollection",
+      "start_line": 2113,
+      "end_line": 2168
+    }
+  },
+  {
+    "type": "Class",
+    "id": "reference/click/src/click/core.py::Parameter",
+    "properties": {
+      "name": "Parameter",
+      "start_line": 2181,
+      "end_line": 2844
+    }
+  },
+  {
+    "type": "Class",
+    "id": "reference/click/src/click/core.py::Argument",
+    "properties": {
+      "name": "Argument",
+      "start_line": 3587,
+      "end_line": 3699
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Context.get_usage",
+    "properties": {
+      "name": "get_usage",
+      "start_line": 829,
+      "end_line": 833,
+      "parent_class": "Context"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Group.decorator",
+    "properties": {
+      "name": "decorator",
+      "start_line": 1824,
+      "end_line": 1827,
+      "parent_class": "Group"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::CommandCollection.add_source",
+    "properties": {
+      "name": "add_source",
+      "start_line": 2141,
+      "end_line": 2143,
+      "parent_class": "CommandCollection"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Context.get_help",
+    "properties": {
+      "name": "get_help",
+      "start_line": 835,
+      "end_line": 839,
+      "parent_class": "Context"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Group.group",
+    "properties": {
+      "name": "group",
+      "start_line": 1838,
+      "end_line": 1840,
+      "parent_class": "Group"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::CommandCollection.get_command",
+    "properties": {
+      "name": "get_command",
+      "start_line": 2145,
+      "end_line": 2160,
+      "parent_class": "CommandCollection"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Option.get_default",
+    "properties": {
+      "name": "get_default",
+      "start_line": 3123,
+      "end_line": 3154,
+      "parent_class": "Option"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Argument.get_help_record",
+    "properties": {
+      "name": "get_help_record",
+      "start_line": 3687,
+      "end_line": 3691,
+      "parent_class": "Argument"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Context.invoke",
+    "properties": {
+      "name": "invoke",
+      "start_line": 855,
+      "end_line": 855,
+      "parent_class": "Context"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Parameter.make_metavar",
+    "properties": {
+      "name": "make_metavar",
+      "start_line": 2410,
+      "end_line": 2422,
+      "parent_class": "Parameter"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Parameter.get_default",
+    "properties": {
+      "name": "get_default",
+      "start_line": 2430,
+      "end_line": 2432,
+      "parent_class": "Parameter"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Parameter.shell_complete",
+    "properties": {
+      "name": "shell_complete",
+      "start_line": 2823,
+      "end_line": 2844,
+      "parent_class": "Parameter"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Option.get_error_hint",
+    "properties": {
+      "name": "get_error_hint",
+      "start_line": 3156,
+      "end_line": 3160,
+      "parent_class": "Option"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Argument.get_error_hint",
+    "properties": {
+      "name": "get_error_hint",
+      "start_line": 3693,
+      "end_line": 3696,
+      "parent_class": "Argument"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Parameter.__init__",
+    "properties": {
+      "name": "__init__",
+      "start_line": 2293,
+      "end_line": 2365,
+      "parent_class": "Parameter"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Parameter.value_is_missing",
+    "properties": {
+      "name": "value_is_missing",
+      "start_line": 2574,
+      "end_line": 2590,
+      "parent_class": "Parameter"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Option.__init__",
+    "properties": {
+      "name": "__init__",
+      "start_line": 2939,
+      "end_line": 3102,
+      "parent_class": "Option"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Option._parse_decls",
+    "properties": {
+      "name": "_parse_decls",
+      "start_line": 3162,
+      "end_line": 3221,
+      "parent_class": "Option"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Context.meta",
+    "properties": {
+      "name": "meta",
+      "start_line": 607,
+      "end_line": 632,
+      "parent_class": "Context"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Group.command",
+    "properties": {
+      "name": "command",
+      "start_line": 1789,
+      "end_line": 1791,
+      "parent_class": "Group"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Parameter.to_info_dict",
+    "properties": {
+      "name": "to_info_dict",
+      "start_line": 2367,
+      "end_line": 2393,
+      "parent_class": "Parameter"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Parameter.human_readable_name",
+    "properties": {
+      "name": "human_readable_name",
+      "start_line": 2404,
+      "end_line": 2408,
+      "parent_class": "Parameter"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Parameter.process_value",
+    "properties": {
+      "name": "process_value",
+      "start_line": 2592,
+      "end_line": 2656,
+      "parent_class": "Parameter"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Option.to_info_dict",
+    "properties": {
+      "name": "to_info_dict",
+      "start_line": 3104,
+      "end_line": 3121,
+      "parent_class": "Option"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Option.add_to_parser",
+    "properties": {
+      "name": "add_to_parser",
+      "start_line": 3223,
+      "end_line": 3260,
+      "parent_class": "Option"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Option.process_value",
+    "properties": {
+      "name": "process_value",
+      "start_line": 3569,
+      "end_line": 3584,
+      "parent_class": "Option"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Argument.__init__",
+    "properties": {
+      "name": "__init__",
+      "start_line": 3602,
+      "end_line": 3633,
+      "parent_class": "Argument"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Group.command",
+    "properties": {
+      "name": "command",
+      "start_line": 1786,
+      "end_line": 1786,
+      "parent_class": "Group"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Context.command_path",
+    "properties": {
+      "name": "command_path",
+      "start_line": 715,
+      "end_line": 731,
+      "parent_class": "Context"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Group.decorator",
+    "properties": {
+      "name": "decorator",
+      "start_line": 1915,
+      "end_line": 1927,
+      "parent_class": "Group"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Parameter._parse_decls",
+    "properties": {
+      "name": "_parse_decls",
+      "start_line": 2399,
+      "end_line": 2401,
+      "parent_class": "Parameter"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Parameter.check_iter",
+    "properties": {
+      "name": "check_iter",
+      "start_line": 2528,
+      "end_line": 2537,
+      "parent_class": "Parameter"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Argument.to_info_dict",
+    "properties": {
+      "name": "to_info_dict",
+      "start_line": 3635,
+      "end_line": 3638,
+      "parent_class": "Argument"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Argument.human_readable_name",
+    "properties": {
+      "name": "human_readable_name",
+      "start_line": 3641,
+      "end_line": 3644,
+      "parent_class": "Argument"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Context.find_root",
+    "properties": {
+      "name": "find_root",
+      "start_line": 733,
+      "end_line": 738,
+      "parent_class": "Context"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Context._make_sub_context",
+    "properties": {
+      "name": "_make_sub_context",
+      "start_line": 841,
+      "end_line": 847,
+      "parent_class": "Context"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Context.find_object",
+    "properties": {
+      "name": "find_object",
+      "start_line": 740,
+      "end_line": 750,
+      "parent_class": "Context"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Command.main",
+    "properties": {
+      "name": "main",
+      "start_line": 1469,
+      "end_line": 1476,
+      "parent_class": "Command"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Group.shell_complete",
+    "properties": {
+      "name": "shell_complete",
+      "start_line": 2086,
+      "end_line": 2103,
+      "parent_class": "Group"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::CommandCollection.__init__",
+    "properties": {
+      "name": "__init__",
+      "start_line": 2131,
+      "end_line": 2139,
+      "parent_class": "CommandCollection"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Argument.make_metavar",
+    "properties": {
+      "name": "make_metavar",
+      "start_line": 3646,
+      "end_line": 3663,
+      "parent_class": "Argument"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Context.call_on_close",
+    "properties": {
+      "name": "call_on_close",
+      "start_line": 677,
+      "end_line": 687,
+      "parent_class": "Context"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Command.get_short_help_str",
+    "properties": {
+      "name": "get_short_help_str",
+      "start_line": 1236,
+      "end_line": 1250,
+      "parent_class": "Command"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Group.function",
+    "properties": {
+      "name": "function",
+      "start_line": 1922,
+      "end_line": 1924,
+      "parent_class": "Group"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Parameter.resolve_envvar_value",
+    "properties": {
+      "name": "resolve_envvar_value",
+      "start_line": 2658,
+      "end_line": 2701,
+      "parent_class": "Parameter"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Parameter.get_usage_pieces",
+    "properties": {
+      "name": "get_usage_pieces",
+      "start_line": 2810,
+      "end_line": 2811,
+      "parent_class": "Parameter"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::iter_params_for_processing",
+    "properties": {
+      "name": "iter_params_for_processing",
+      "start_line": 142,
+      "end_line": 166,
+      "parent_class": null
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Context.close",
+    "properties": {
+      "name": "close",
+      "start_line": 689,
+      "end_line": 694,
+      "parent_class": "Context"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Context.get_parameter_source",
+    "properties": {
+      "name": "get_parameter_source",
+      "start_line": 941,
+      "end_line": 957,
+      "parent_class": "Context"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Command.main",
+    "properties": {
+      "name": "main",
+      "start_line": 1459,
+      "end_line": 1466,
+      "parent_class": "Command"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Command.format_help",
+    "properties": {
+      "name": "format_help",
+      "start_line": 1252,
+      "end_line": 1269,
+      "parent_class": "Command"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Parameter.value_from_envvar",
+    "properties": {
+      "name": "value_from_envvar",
+      "start_line": 2703,
+      "end_line": 2717,
+      "parent_class": "Parameter"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Parameter.get_error_hint",
+    "properties": {
+      "name": "get_error_hint",
+      "start_line": 2813,
+      "end_line": 2821,
+      "parent_class": "Parameter"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Argument.add_to_parser",
+    "properties": {
+      "name": "add_to_parser",
+      "start_line": 3698,
+      "end_line": 3699,
+      "parent_class": "Argument"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Context.scope",
+    "properties": {
+      "name": "scope",
+      "start_line": 569,
+      "end_line": 604,
+      "parent_class": "Context"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::__getattr__",
+    "properties": {
+      "name": "__getattr__",
+      "start_line": 3702,
+      "end_line": 3723,
+      "parent_class": null
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Option.prompt_for_value",
+    "properties": {
+      "name": "prompt_for_value",
+      "start_line": 3391,
+      "end_line": 3439,
+      "parent_class": "Option"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::_complete_visible_commands",
+    "properties": {
+      "name": "_complete_visible_commands",
+      "start_line": 63,
+      "end_line": 79,
+      "parent_class": null
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Context.lookup_default",
+    "properties": {
+      "name": "lookup_default",
+      "start_line": 776,
+      "end_line": 778,
+      "parent_class": "Context"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Context.ensure_object",
+    "properties": {
+      "name": "ensure_object",
+      "start_line": 752,
+      "end_line": 759,
+      "parent_class": "Context"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Command.to_info_dict",
+    "properties": {
+      "name": "to_info_dict",
+      "start_line": 1080,
+      "end_line": 1089,
+      "parent_class": "Command"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Command.main",
+    "properties": {
+      "name": "main",
+      "start_line": 1478,
+      "end_line": 1589,
+      "parent_class": "Command"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Context._default_map_has",
+    "properties": {
+      "name": "_default_map_has",
+      "start_line": 761,
+      "end_line": 773,
+      "parent_class": "Context"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Command.__repr__",
+    "properties": {
+      "name": "__repr__",
+      "start_line": 1091,
+      "end_line": 1092,
+      "parent_class": "Command"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Command._main_shell_completion",
+    "properties": {
+      "name": "_main_shell_completion",
+      "start_line": 1591,
+      "end_line": 1621,
+      "parent_class": "Command"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Parameter.get_default",
+    "properties": {
+      "name": "get_default",
+      "start_line": 2434,
+      "end_line": 2465,
+      "parent_class": "Parameter"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Argument._parse_decls",
+    "properties": {
+      "name": "_parse_decls",
+      "start_line": 3665,
+      "end_line": 3682,
+      "parent_class": "Argument"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Command.__call__",
+    "properties": {
+      "name": "__call__",
+      "start_line": 1623,
+      "end_line": 1625,
+      "parent_class": "Command"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Context.__init__",
+    "properties": {
+      "name": "__init__",
+      "start_line": 340,
+      "end_line": 514,
+      "parent_class": "Context"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Context.invoke",
+    "properties": {
+      "name": "invoke",
+      "start_line": 850,
+      "end_line": 852,
+      "parent_class": "Context"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Argument.get_usage_pieces",
+    "properties": {
+      "name": "get_usage_pieces",
+      "start_line": 3684,
+      "end_line": 3685,
+      "parent_class": "Argument"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Command.format_arguments",
+    "properties": {
+      "name": "format_arguments",
+      "start_line": 1301,
+      "end_line": 1311,
+      "parent_class": "Command"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Group.invoke",
+    "properties": {
+      "name": "invoke",
+      "start_line": 1992,
+      "end_line": 2058,
+      "parent_class": "Group"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Option.get_help_record",
+    "properties": {
+      "name": "get_help_record",
+      "start_line": 3262,
+      "end_line": 3305,
+      "parent_class": "Option"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Command.format_epilog",
+    "properties": {
+      "name": "format_epilog",
+      "start_line": 1313,
+      "end_line": 1320,
+      "parent_class": "Command"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Group.resolve_command",
+    "properties": {
+      "name": "resolve_command",
+      "start_line": 2060,
+      "end_line": 2084,
+      "parent_class": "Group"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::CommandCollection.list_commands",
+    "properties": {
+      "name": "list_commands",
+      "start_line": 2162,
+      "end_line": 2168,
+      "parent_class": "CommandCollection"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Parameter.get_default",
+    "properties": {
+      "name": "get_default",
+      "start_line": 2425,
+      "end_line": 2427,
+      "parent_class": "Parameter"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Parameter.add_to_parser",
+    "properties": {
+      "name": "add_to_parser",
+      "start_line": 2468,
+      "end_line": 2468,
+      "parent_class": "Parameter"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Option.get_help_extra",
+    "properties": {
+      "name": "get_help_extra",
+      "start_line": 3307,
+      "end_line": 3389,
+      "parent_class": "Option"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Command.get_help_option_names",
+    "properties": {
+      "name": "get_help_option_names",
+      "start_line": 1178,
+      "end_line": 1184,
+      "parent_class": "Command"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Command.format_help_text",
+    "properties": {
+      "name": "format_help_text",
+      "start_line": 1271,
+      "end_line": 1287,
+      "parent_class": "Command"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Command.make_context",
+    "properties": {
+      "name": "make_context",
+      "start_line": 1322,
+      "end_line": 1357,
+      "parent_class": "Command"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Command.invoke",
+    "properties": {
+      "name": "invoke",
+      "start_line": 1395,
+      "end_line": 1409,
+      "parent_class": "Command"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::_FakeSubclassCheck.__subclasscheck__",
+    "properties": {
+      "name": "__subclasscheck__",
+      "start_line": 1629,
+      "end_line": 1630,
+      "parent_class": "_FakeSubclassCheck"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Group.get_command",
+    "properties": {
+      "name": "get_command",
+      "start_line": 1931,
+      "end_line": 1935,
+      "parent_class": "Group"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Group.collect_usage_pieces",
+    "properties": {
+      "name": "collect_usage_pieces",
+      "start_line": 1941,
+      "end_line": 1944,
+      "parent_class": "Group"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::_check_iter",
+    "properties": {
+      "name": "_check_iter",
+      "start_line": 2171,
+      "end_line": 2178,
+      "parent_class": null
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Command.shell_complete",
+    "properties": {
+      "name": "shell_complete",
+      "start_line": 1411,
+      "end_line": 1456,
+      "parent_class": "Command"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::_FakeSubclassCheck.__instancecheck__",
+    "properties": {
+      "name": "__instancecheck__",
+      "start_line": 1632,
+      "end_line": 1633,
+      "parent_class": "_FakeSubclassCheck"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Command.parse_args",
+    "properties": {
+      "name": "parse_args",
+      "start_line": 1359,
+      "end_line": 1393,
+      "parent_class": "Command"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Command.get_help_option",
+    "properties": {
+      "name": "get_help_option",
+      "start_line": 1186,
+      "end_line": 1218,
+      "parent_class": "Command"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Command.format_options",
+    "properties": {
+      "name": "format_options",
+      "start_line": 1289,
+      "end_line": 1299,
+      "parent_class": "Command"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Group.list_commands",
+    "properties": {
+      "name": "list_commands",
+      "start_line": 1937,
+      "end_line": 1939,
+      "parent_class": "Group"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Group.format_options",
+    "properties": {
+      "name": "format_options",
+      "start_line": 1946,
+      "end_line": 1948,
+      "parent_class": "Group"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Parameter.get_help_record",
+    "properties": {
+      "name": "get_help_record",
+      "start_line": 2807,
+      "end_line": 2808,
+      "parent_class": "Parameter"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Option._write_opts",
+    "properties": {
+      "name": "_write_opts",
+      "start_line": 3268,
+      "end_line": 3279,
+      "parent_class": "Option"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Option.resolve_envvar_value",
+    "properties": {
+      "name": "resolve_envvar_value",
+      "start_line": 3441,
+      "end_line": 3463,
+      "parent_class": "Option"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Context.abort",
+    "properties": {
+      "name": "abort",
+      "start_line": 815,
+      "end_line": 817,
+      "parent_class": "Context"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Command.make_parser",
+    "properties": {
+      "name": "make_parser",
+      "start_line": 1220,
+      "end_line": 1225,
+      "parent_class": "Command"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Group.group",
+    "properties": {
+      "name": "group",
+      "start_line": 1842,
+      "end_line": 1884,
+      "parent_class": "Group"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Group.format_commands",
+    "properties": {
+      "name": "format_commands",
+      "start_line": 1950,
+      "end_line": 1976,
+      "parent_class": "Group"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Parameter.convert",
+    "properties": {
+      "name": "convert",
+      "start_line": 2543,
+      "end_line": 2544,
+      "parent_class": "Parameter"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::augment_usage_errors",
+    "properties": {
+      "name": "augment_usage_errors",
+      "start_line": 124,
+      "end_line": 139,
+      "parent_class": null
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Context.protected_args",
+    "properties": {
+      "name": "protected_args",
+      "start_line": 517,
+      "end_line": 526,
+      "parent_class": "Context"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Context.exit",
+    "properties": {
+      "name": "exit",
+      "start_line": 819,
+      "end_line": 827,
+      "parent_class": "Context"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Command.__init__",
+    "properties": {
+      "name": "__init__",
+      "start_line": 1036,
+      "end_line": 1078,
+      "parent_class": "Command"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Command.get_help",
+    "properties": {
+      "name": "get_help",
+      "start_line": 1227,
+      "end_line": 1234,
+      "parent_class": "Command"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Group.result_callback",
+    "properties": {
+      "name": "result_callback",
+      "start_line": 1886,
+      "end_line": 1929,
+      "parent_class": "Group"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Group.parse_args",
+    "properties": {
+      "name": "parse_args",
+      "start_line": 1978,
+      "end_line": 1990,
+      "parent_class": "Group"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::_check_nested_chain",
+    "properties": {
+      "name": "_check_nested_chain",
+      "start_line": 82,
+      "end_line": 99,
+      "parent_class": null
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::_format_deprecated_suffix",
+    "properties": {
+      "name": "_format_deprecated_suffix",
+      "start_line": 110,
+      "end_line": 116,
+      "parent_class": null
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Command.get_usage",
+    "properties": {
+      "name": "get_usage",
+      "start_line": 1094,
+      "end_line": 1101,
+      "parent_class": "Command"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Option.value_from_envvar",
+    "properties": {
+      "name": "value_from_envvar",
+      "start_line": 3465,
+      "end_line": 3505,
+      "parent_class": "Option"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::_format_deprecated_label",
+    "properties": {
+      "name": "_format_deprecated_label",
+      "start_line": 102,
+      "end_line": 107,
+      "parent_class": null
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::batch",
+    "properties": {
+      "name": "batch",
+      "start_line": 119,
+      "end_line": 120,
+      "parent_class": null
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Context.to_info_dict",
+    "properties": {
+      "name": "to_info_dict",
+      "start_line": 528,
+      "end_line": 547,
+      "parent_class": "Context"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Command.get_params",
+    "properties": {
+      "name": "get_params",
+      "start_line": 1103,
+      "end_line": 1157,
+      "parent_class": "Command"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Group.command",
+    "properties": {
+      "name": "command",
+      "start_line": 1793,
+      "end_line": 1832,
+      "parent_class": "Group"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Parameter.convert",
+    "properties": {
+      "name": "convert",
+      "start_line": 2548,
+      "end_line": 2549,
+      "parent_class": "Parameter"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Parameter.handle_parse_result",
+    "properties": {
+      "name": "handle_parse_result",
+      "start_line": 2719,
+      "end_line": 2805,
+      "parent_class": "Parameter"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Option.consume_value",
+    "properties": {
+      "name": "consume_value",
+      "start_line": 3507,
+      "end_line": 3567,
+      "parent_class": "Option"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Context.__enter__",
+    "properties": {
+      "name": "__enter__",
+      "start_line": 549,
+      "end_line": 552,
+      "parent_class": "Context"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Context.make_formatter",
+    "properties": {
+      "name": "make_formatter",
+      "start_line": 634,
+      "end_line": 646,
+      "parent_class": "Context"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Context._close_with_exception_info",
+    "properties": {
+      "name": "_close_with_exception_info",
+      "start_line": 696,
+      "end_line": 712,
+      "parent_class": "Context"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Command.format_usage",
+    "properties": {
+      "name": "format_usage",
+      "start_line": 1159,
+      "end_line": 1165,
+      "parent_class": "Command"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Group.__init__",
+    "properties": {
+      "name": "__init__",
+      "start_line": 1702,
+      "end_line": 1755,
+      "parent_class": "Group"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Group.add_command",
+    "properties": {
+      "name": "add_command",
+      "start_line": 1775,
+      "end_line": 1783,
+      "parent_class": "Group"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Group.decorator",
+    "properties": {
+      "name": "decorator",
+      "start_line": 1876,
+      "end_line": 1879,
+      "parent_class": "Group"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Parameter.__repr__",
+    "properties": {
+      "name": "__repr__",
+      "start_line": 2395,
+      "end_line": 2396,
+      "parent_class": "Parameter"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Context.with_resource",
+    "properties": {
+      "name": "with_resource",
+      "start_line": 648,
+      "end_line": 675,
+      "parent_class": "Context"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Context.__exit__",
+    "properties": {
+      "name": "__exit__",
+      "start_line": 554,
+      "end_line": 566,
+      "parent_class": "Context"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Context.lookup_default",
+    "properties": {
+      "name": "lookup_default",
+      "start_line": 781,
+      "end_line": 783,
+      "parent_class": "Context"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Command.collect_usage_pieces",
+    "properties": {
+      "name": "collect_usage_pieces",
+      "start_line": 1167,
+      "end_line": 1176,
+      "parent_class": "Command"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Group.to_info_dict",
+    "properties": {
+      "name": "to_info_dict",
+      "start_line": 1757,
+      "end_line": 1773,
+      "parent_class": "Group"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Parameter.type_cast_value",
+    "properties": {
+      "name": "type_cast_value",
+      "start_line": 2518,
+      "end_line": 2572,
+      "parent_class": "Parameter"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Parameter.consume_value",
+    "properties": {
+      "name": "consume_value",
+      "start_line": 2470,
+      "end_line": 2516,
+      "parent_class": "Parameter"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Context.lookup_default",
+    "properties": {
+      "name": "lookup_default",
+      "start_line": 785,
+      "end_line": 805,
+      "parent_class": "Context"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Context.forward",
+    "properties": {
+      "name": "forward",
+      "start_line": 913,
+      "end_line": 930,
+      "parent_class": "Context"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Group._process_result",
+    "properties": {
+      "name": "_process_result",
+      "start_line": 1993,
+      "end_line": 1996,
+      "parent_class": "Group"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Parameter.convert",
+    "properties": {
+      "name": "convert",
+      "start_line": 2553,
+      "end_line": 2567,
+      "parent_class": "Parameter"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Group.group",
+    "properties": {
+      "name": "group",
+      "start_line": 1835,
+      "end_line": 1835,
+      "parent_class": "Group"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::sort_key",
+    "properties": {
+      "name": "sort_key",
+      "start_line": 158,
+      "end_line": 164,
+      "parent_class": null
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Context.fail",
+    "properties": {
+      "name": "fail",
+      "start_line": 807,
+      "end_line": 813,
+      "parent_class": "Context"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Context.invoke",
+    "properties": {
+      "name": "invoke",
+      "start_line": 857,
+      "end_line": 911,
+      "parent_class": "Context"
+    }
+  },
+  {
+    "type": "Function",
+    "id": "reference/click/src/click/core.py::Context.set_parameter_source",
+    "properties": {
+      "name": "set_parameter_source",
+      "start_line": 932,
+      "end_line": 939,
+      "parent_class": "Context"
+    }
+  }
+]

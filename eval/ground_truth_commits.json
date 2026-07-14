@@ -1,0 +1,746 @@
+[
+  {
+    "commit_id": "71f2bafa",
+    "author_email": "kevin@deldycke.com",
+    "timestamp": "2026-07-01T07:46:38+04:00",
+    "message": "Strip all ANSI sequences",
+    "changed_functions": [
+      "test_styling_invalid_color",
+      "test_should_strip_ansi",
+      "test_help_formatter_write_text"
+    ],
+    "src_files": [
+      "src/click/_compat.py"
+    ],
+    "test_files": [
+      "tests/test_compat.py",
+      "tests/test_formatting.py",
+      "tests/test_utils/test_style.py"
+    ]
+  },
+  {
+    "commit_id": "3495fba1",
+    "author_email": "kevin@deldycke.com",
+    "timestamp": "2026-07-07T15:40:56+02:00",
+    "message": "Warn when an argument name collide with other parameters",
+    "changed_functions": [
+      "test_flag_group_competition_duplicate_option_name",
+      "Command",
+      "test_basic_functionality"
+    ],
+    "src_files": [
+      "src/click/core.py"
+    ],
+    "test_files": [
+      "tests/test_basic.py",
+      "tests/test_info_dict.py",
+      "tests/test_options.py"
+    ]
+  },
+  {
+    "commit_id": "07c909f2",
+    "author_email": "kevin@deldycke.com",
+    "timestamp": "2026-07-08T13:20:37+02:00",
+    "message": "Validate style() color arguments, fix explicit black color argument",
+    "changed_functions": [
+      "style",
+      "test_styling",
+      "_interpret_color"
+    ],
+    "src_files": [
+      "src/click/termui.py"
+    ],
+    "test_files": [
+      "tests/test_utils/test_style.py"
+    ]
+  },
+  {
+    "commit_id": "9f9b149e",
+    "author_email": "kevin@deldycke.com",
+    "timestamp": "2026-05-29T11:26:36+02:00",
+    "message": "Add `@custom_version_option`, freeze `@version_option`",
+    "changed_functions": [
+      "test_version_option_unknown_package_errors",
+      "version_option"
+    ],
+    "src_files": [
+      "src/click/__init__.py",
+      "src/click/decorators.py"
+    ],
+    "test_files": [
+      "tests/test_basic.py"
+    ]
+  },
+  {
+    "commit_id": "93ba0075",
+    "author_email": "kevin@deldycke.com",
+    "timestamp": "2026-06-30T20:26:47+04:00",
+    "message": "Strip ANSI from `confirm()` and `prompt()` when the stream don't support them",
+    "changed_functions": [
+      "_readline_prompt",
+      "test_confirmation_prompt"
+    ],
+    "src_files": [
+      "src/click/termui.py"
+    ],
+    "test_files": [
+      "tests/test_termui.py"
+    ]
+  },
+  {
+    "commit_id": "6f85d26d",
+    "author_email": "kevin@deldycke.com",
+    "timestamp": "2026-06-27T12:47:47+04:00",
+    "message": "Do not trigger a `BytesWarning` under `python -bb`",
+    "changed_functions": [
+      "Path",
+      "test_path_type"
+    ],
+    "src_files": [
+      "src/click/types.py"
+    ],
+    "test_files": [
+      "tests/test_types.py"
+    ]
+  },
+  {
+    "commit_id": "bec59289",
+    "author_email": "kevin@deldycke.com",
+    "timestamp": "2026-06-11T09:59:39+04:00",
+    "message": "Fix `package_name` resolution when top-level module differs from distribution name",
+    "changed_functions": [
+      "test_help_invalid_default",
+      "version_option"
+    ],
+    "src_files": [
+      "src/click/decorators.py"
+    ],
+    "test_files": [
+      "tests/test_basic.py"
+    ]
+  },
+  {
+    "commit_id": "762c97ee",
+    "author_email": "kevin@deldycke.com",
+    "timestamp": "2026-06-10T17:26:48+04:00",
+    "message": "Fix double-bracketing of choices in synopsis",
+    "changed_functions": [
+      "Argument",
+      "test_choice_argument_none"
+    ],
+    "src_files": [
+      "src/click/core.py"
+    ],
+    "test_files": [
+      "tests/test_basic.py"
+    ]
+  },
+  {
+    "commit_id": "051bb0f3",
+    "author_email": "kevin@deldycke.com",
+    "timestamp": "2026-05-29T15:30:33+02:00",
+    "message": "Do not let the GC close a borrowed `stdout`",
+    "changed_functions": [
+      "_pipepager",
+      "_tempfilepager",
+      "get_pager_file",
+      "_nullpager",
+      "test_get_pager_file_pager_unset_falls_back_when_no_default",
+      "KeepOpenFile"
+    ],
+    "src_files": [
+      "src/click/_termui_impl.py",
+      "src/click/utils.py"
+    ],
+    "test_files": [
+      "tests/test_termui.py"
+    ]
+  },
+  {
+    "commit_id": "399919f7",
+    "author_email": "kevin@deldycke.com",
+    "timestamp": "2026-05-29T16:48:26+02:00",
+    "message": "Support incremental output in the pager",
+    "changed_functions": [
+      "test_echo_via_pager_real_pager_handles_ansi",
+      "echo_via_pager"
+    ],
+    "src_files": [
+      "src/click/termui.py"
+    ],
+    "test_files": [
+      "tests/test_termui.py"
+    ]
+  },
+  {
+    "commit_id": "684b3f5b",
+    "author_email": "yuri.shevtsov@mobiledefense.com",
+    "timestamp": "2026-05-19T01:48:00+00:00",
+    "message": "Add help parameter to arguments",
+    "changed_functions": [
+      "test_paramtype_no_name",
+      "test_implicit_non_required",
+      "Argument",
+      "Command",
+      "test_argument_metavar_marks_optional"
+    ],
+    "src_files": [
+      "src/click/core.py"
+    ],
+    "test_files": [
+      "tests/test_arguments.py",
+      "tests/test_info_dict.py"
+    ]
+  },
+  {
+    "commit_id": "665736bc",
+    "author_email": "kevin@deldycke.com",
+    "timestamp": "2026-05-23T07:30:13+02:00",
+    "message": "Mark commands as optional in the synopsis",
+    "changed_functions": [
+      "test_invoked_subcommand",
+      "test_deprecated_usage",
+      "Group"
+    ],
+    "src_files": [
+      "src/click/core.py"
+    ],
+    "test_files": [
+      "tests/test_arguments.py",
+      "tests/test_commands.py"
+    ]
+  },
+  {
+    "commit_id": "7eb57cff",
+    "author_email": "kevin@deldycke.com",
+    "timestamp": "2026-05-22T11:13:12+02:00",
+    "message": "Fix pager test race by raising before yield",
+    "changed_functions": [
+      "test_sys_streams_restored_after_exception",
+      "test_echo_via_pager",
+      "_test_gen_func_fails"
+    ],
+    "src_files": [
+      "src/click/_compat.py"
+    ],
+    "test_files": [
+      "tests/test_stream_lifecycle.py",
+      "tests/test_utils.py"
+    ]
+  },
+  {
+    "commit_id": "74546476",
+    "author_email": "davidism@gmail.com",
+    "timestamp": "2026-05-22T21:40:47-07:00",
+    "message": "remove colorama",
+    "changed_functions": [
+      "should_strip_ansi",
+      "echo",
+      "test_echo_color_flag",
+      "_readline_prompt"
+    ],
+    "src_files": [
+      "src/click/_compat.py",
+      "src/click/termui.py",
+      "src/click/utils.py"
+    ],
+    "test_files": [
+      "tests/test_utils.py"
+    ]
+  },
+  {
+    "commit_id": "82f377c5",
+    "author_email": "kevin@deldycke.com",
+    "timestamp": "2026-05-23T15:52:07+02:00",
+    "message": "Fix deprecated label formatting",
+    "changed_functions": [
+      "Option",
+      "Command",
+      "test_deprecated_usage",
+      "test_deprecated_in_help_messages"
+    ],
+    "src_files": [
+      "src/click/core.py"
+    ],
+    "test_files": [
+      "tests/test_commands.py",
+      "tests/test_options.py"
+    ]
+  },
+  {
+    "commit_id": "ddf20d06",
+    "author_email": "kevin@deldycke.com",
+    "timestamp": "2026-05-23T09:43:12+02:00",
+    "message": "Add changelog entry, fix admonition and add test",
+    "changed_functions": [
+      "FishComplete",
+      "test_files_closed"
+    ],
+    "src_files": [
+      "src/click/shell_completion.py"
+    ],
+    "test_files": [
+      "tests/test_shell_completion.py"
+    ]
+  },
+  {
+    "commit_id": "b7e5fd4c",
+    "author_email": "sitiyou7@gmail.com",
+    "timestamp": "2026-05-23T15:05:16+08:00",
+    "message": "Fix broken fish completion and multiline help string",
+    "changed_functions": [
+      "test_files_closed",
+      "FishComplete",
+      "test_full_source"
+    ],
+    "src_files": [
+      "src/click/shell_completion.py"
+    ],
+    "test_files": [
+      "tests/test_shell_completion.py"
+    ]
+  },
+  {
+    "commit_id": "c3535905",
+    "author_email": "sitiyou7@gmail.com",
+    "timestamp": "2026-05-23T15:05:16+08:00",
+    "message": "Fix broken fish completion and multiline help string",
+    "changed_functions": [
+      "test_files_closed",
+      "FishComplete",
+      "test_full_source"
+    ],
+    "src_files": [
+      "src/click/shell_completion.py"
+    ],
+    "test_files": [
+      "tests/test_shell_completion.py"
+    ]
+  },
+  {
+    "commit_id": "becbde5c",
+    "author_email": "cpappalardo@alvarezandmarsal.com",
+    "timestamp": "2026-05-19T12:37:31-07:00",
+    "message": "pager doesn't close std streams",
+    "changed_functions": [
+      "test_get_pager_file_nullpager_keeps_stringio_stream",
+      "_tempfilepager",
+      "test_with_color_but_pause_not_blocking",
+      "_nullpager"
+    ],
+    "src_files": [
+      "src/click/_termui_impl.py"
+    ],
+    "test_files": [
+      "tests/test_termui.py",
+      "tests/test_testing.py"
+    ]
+  },
+  {
+    "commit_id": "4d3db84b",
+    "author_email": "25081046+Iain-S@users.noreply.github.com",
+    "timestamp": "2026-05-21T10:26:28+01:00",
+    "message": "handle empty bytes in echo",
+    "changed_functions": [
+      "echo",
+      "test_echo_custom_file"
+    ],
+    "src_files": [
+      "src/click/utils.py"
+    ],
+    "test_files": [
+      "tests/test_utils.py"
+    ]
+  },
+  {
+    "commit_id": "0baa8db0",
+    "author_email": "kevin@deldycke.com",
+    "timestamp": "2026-05-21T14:44:08+02:00",
+    "message": "Document ctx.params bypass with test and doc",
+    "changed_functions": [
+      "Parameter",
+      "test_flask_debug_env_not_stomped_by_default_flag"
+    ],
+    "src_files": [
+      "src/click/core.py"
+    ],
+    "test_files": [
+      "tests/test_defaults.py"
+    ]
+  },
+  {
+    "commit_id": "7d05a59b",
+    "author_email": "yuri.shevtsov@mobiledefense.com",
+    "timestamp": "2026-05-19T19:43:26-04:00",
+    "message": "Fix get_parameter_source() during type conversion and eager callbacks",
+    "changed_functions": [
+      "Parameter",
+      "test_default_map_source",
+      "test_bool_flag_group_competition_with_default_map"
+    ],
+    "src_files": [
+      "src/click/core.py"
+    ],
+    "test_files": [
+      "tests/test_defaults.py",
+      "tests/test_options.py"
+    ]
+  },
+  {
+    "commit_id": "32ae2acd",
+    "author_email": "panyam.k@northeastern.edu",
+    "timestamp": "2026-05-18T13:59:38-07:00",
+    "message": "choice shell autocompletion to use normalize_choice()",
+    "changed_functions": [
+      "Choice",
+      "test_context_settings"
+    ],
+    "src_files": [
+      "src/click/types.py"
+    ],
+    "test_files": [
+      "tests/test_shell_completion.py"
+    ]
+  },
+  {
+    "commit_id": "a3321c9c",
+    "author_email": "bfalk@stsci.edu",
+    "timestamp": "2026-05-18T10:14:33-07:00",
+    "message": "Implement Unix line endings for shell completion output to ensure compatibility with Windows (#3277)",
+    "changed_functions": [
+      "test_full_complete",
+      "shell_complete"
+    ],
+    "src_files": [
+      "src/click/shell_completion.py"
+    ],
+    "test_files": [
+      "tests/test_shell_completion.py"
+    ]
+  },
+  {
+    "commit_id": "0551bf53",
+    "author_email": "kevin@deldycke.com",
+    "timestamp": "2026-05-16T08:19:58+02:00",
+    "message": "Fix `HelpFormatter.write_usage` producing spurious characters",
+    "changed_functions": [
+      "HelpFormatter",
+      "test_write_usage_styled_prefix_keeps_options_on_one_line"
+    ],
+    "src_files": [
+      "src/click/formatting.py"
+    ],
+    "test_files": [
+      "tests/test_formatting.py"
+    ]
+  },
+  {
+    "commit_id": "1aa2d53d",
+    "author_email": "andreas@backx.org",
+    "timestamp": "2026-05-05T19:18:44+01:00",
+    "message": "Redesigned tests and get_pager_file branching to be more clear and not set color unknowingly.",
+    "changed_functions": [
+      "_run_get_pager_file_with_real_pager",
+      "get_pager_file",
+      "test_pager_shlex_split",
+      "test_get_pager_file_with_real_pager_data_cases",
+      "test_get_pager_file_reuses_existing_maybe_strip_ansi",
+      "test_get_pager_file_flushes_stream_on_exception",
+      "test_get_pager_file_supports_multiple_write_sites"
+    ],
+    "src_files": [
+      "src/click/_termui_impl.py"
+    ],
+    "test_files": [
+      "tests/test_termui.py"
+    ]
+  },
+  {
+    "commit_id": "ad39d749",
+    "author_email": "kevin@deldycke.com",
+    "timestamp": "2026-03-05T10:07:38+04:00",
+    "message": "Add `capture` parameter to `CliRunner` and revert default-mode `fileno` exposure",
+    "changed_functions": [
+      "test_pdb_init_restored_after_invoke",
+      "_NamedTextIOWrapper",
+      "CliRunner",
+      "test_faulthandler_enable",
+      "_pause_echo"
+    ],
+    "src_files": [
+      "src/click/testing.py"
+    ],
+    "test_files": [
+      "tests/test_testing.py"
+    ]
+  },
+  {
+    "commit_id": "0f71fe77",
+    "author_email": "kevin@deldycke.com",
+    "timestamp": "2026-05-15T11:55:32+02:00",
+    "message": "Fix dual-option arbitration to respect explicit defaults",
+    "changed_functions": [
+      "test_bool_flag_pair_default",
+      "Parameter",
+      "Context"
+    ],
+    "src_files": [
+      "src/click/core.py"
+    ],
+    "test_files": [
+      "tests/test_options.py"
+    ]
+  },
+  {
+    "commit_id": "d946074a",
+    "author_email": "kevin@deldycke.com",
+    "timestamp": "2026-05-12T17:00:35+02:00",
+    "message": "Rewrite `_wrap_chunks` in `TextWrapper` to be ANSI-aware",
+    "changed_functions": [
+      "TextWrapper",
+      "wrap_text",
+      "test_help_formatter_write_text"
+    ],
+    "src_files": [
+      "src/click/_textwrap.py",
+      "src/click/formatting.py"
+    ],
+    "test_files": [
+      "tests/test_formatting.py"
+    ]
+  },
+  {
+    "commit_id": "61bdc2ae",
+    "author_email": "kevin@deldycke.com",
+    "timestamp": "2026-05-08T16:39:06+02:00",
+    "message": "Implement a regex-based solution to hide hidden input",
+    "changed_functions": [
+      "test_hide_input_error_message",
+      "prompt",
+      "_StaticMessageType"
+    ],
+    "src_files": [
+      "src/click/termui.py"
+    ],
+    "test_files": [
+      "tests/test_termui.py"
+    ]
+  },
+  {
+    "commit_id": "a09c1c65",
+    "author_email": "doiken@users.noreply.github.com",
+    "timestamp": "2026-03-11T01:28:21+09:00",
+    "message": "fix: show custom error message in prompt with hide_input=True",
+    "changed_functions": [
+      "test_flag_value_prompt",
+      "prompt"
+    ],
+    "src_files": [
+      "src/click/termui.py"
+    ],
+    "test_files": [
+      "tests/test_termui.py"
+    ]
+  },
+  {
+    "commit_id": "fc6c7c47",
+    "author_email": "142543761+StevOti@users.noreply.github.com",
+    "timestamp": "2026-05-08T16:47:47+03:00",
+    "message": "`FuncParamType` should use `ValueError` message in `self.fail()` (#3211)",
+    "changed_functions": [
+      "FuncParamType",
+      "test_range_fail"
+    ],
+    "src_files": [
+      "src/click/types.py"
+    ],
+    "test_files": [
+      "tests/test_types.py"
+    ]
+  },
+  {
+    "commit_id": "831c8f09",
+    "author_email": "88962047+RC2215@users.noreply.github.com",
+    "timestamp": "2026-04-30T02:53:14+03:00",
+    "message": "Add NoSuchCommand exception with suggestions for misspelled commands (#3228)",
+    "changed_functions": [
+      "_join_param_hints",
+      "test_abort_exceptions_with_disabled_standalone_mode",
+      "_OptionParser",
+      "Group",
+      "test_unknown_options",
+      "NoSuchOption"
+    ],
+    "src_files": [
+      "src/click/__init__.py",
+      "src/click/core.py",
+      "src/click/exceptions.py",
+      "src/click/parser.py"
+    ],
+    "test_files": [
+      "tests/test_commands.py",
+      "tests/test_options.py"
+    ]
+  },
+  {
+    "commit_id": "19fd4d6e",
+    "author_email": "148054878+ReneSoltes@users.noreply.github.com",
+    "timestamp": "2026-04-30T01:37:31+02:00",
+    "message": "Fix: Ensure fish completion handles multiline help strings correctly (#3126)",
+    "changed_functions": [
+      "test_files_closed",
+      "FishComplete",
+      "test_full_source"
+    ],
+    "src_files": [
+      "src/click/shell_completion.py"
+    ],
+    "test_files": [
+      "tests/test_shell_completion.py"
+    ]
+  },
+  {
+    "commit_id": "2468b709",
+    "author_email": "yorickvanpelt@gmail.com",
+    "timestamp": "2026-04-29T16:20:22-07:00",
+    "message": "Fix readline backspace/line-wrapping on linux (#2969)",
+    "changed_functions": [
+      "confirm",
+      "hidden_prompt_func",
+      "prompt",
+      "test_echo_writing_to_standard_error",
+      "test_prompts_abort"
+    ],
+    "src_files": [
+      "src/click/termui.py"
+    ],
+    "test_files": [
+      "tests/test_utils.py"
+    ]
+  },
+  {
+    "commit_id": "3a3e0350",
+    "author_email": "kevin@deldycke.com",
+    "timestamp": "2026-04-21T16:58:25+02:00",
+    "message": "Split string values from `default_map` for multi-value parameters",
+    "changed_functions": [
+      "test_default_map_with_callable_flag_value",
+      "Parameter"
+    ],
+    "src_files": [
+      "src/click/core.py"
+    ],
+    "test_files": [
+      "tests/test_defaults.py"
+    ]
+  },
+  {
+    "commit_id": "e3c08989",
+    "author_email": "davidism@gmail.com",
+    "timestamp": "2026-04-21T20:56:46-07:00",
+    "message": "add codespell pre-commit hook",
+    "changed_functions": [
+      "test_option_custom_class_reusable",
+      "test_file_surrogates",
+      "test_boolean_flag_envvar",
+      "Context",
+      "_OptionParser",
+      "test_argument_custom_class",
+      "test_option_custom_class",
+      "test_edit",
+      "AliasedGroup",
+      "test_multiple_flag_default",
+      "Option",
+      "Command",
+      "test_lookup_default_override_respected",
+      "cli",
+      "convert_type"
+    ],
+    "src_files": [
+      "src/click/core.py",
+      "src/click/parser.py",
+      "src/click/types.py"
+    ],
+    "test_files": [
+      "tests/test_defaults.py",
+      "tests/test_options.py",
+      "tests/test_termui.py",
+      "tests/test_types.py"
+    ]
+  },
+  {
+    "commit_id": "5989375d",
+    "author_email": "AndreasBackx@users.noreply.github.com",
+    "timestamp": "2026-04-22T18:46:54+02:00",
+    "message": "ParamType typing improvements",
+    "changed_functions": [
+      "Tuple",
+      "StringParamType",
+      "UnprocessedParamType",
+      "FloatParamType",
+      "IntParamType",
+      "_NumberRangeBase",
+      "IntRange",
+      "Path",
+      "Choice",
+      "FloatRange",
+      "ParamType",
+      "_build_prompt",
+      "File",
+      "CompositeParamType",
+      "prompt",
+      "_is_file_like",
+      "Parameter",
+      "DateTime",
+      "_NumberParamTypeBase",
+      "UUIDParameterType",
+      "Option",
+      "BoolParamType",
+      "FuncParamType"
+    ],
+    "src_files": [
+      "src/click/core.py",
+      "src/click/termui.py",
+      "src/click/types.py"
+    ],
+    "test_files": [
+      "tests/test_imports.py"
+    ]
+  },
+  {
+    "commit_id": "1241abae",
+    "author_email": "kevin@deldycke.com",
+    "timestamp": "2026-04-21T17:56:16+02:00",
+    "message": "Use non-shadowed help option name in error hint",
+    "changed_functions": [
+      "test_formatting_usage_custom_help",
+      "UsageError"
+    ],
+    "src_files": [
+      "src/click/exceptions.py"
+    ],
+    "test_files": [
+      "tests/test_formatting.py"
+    ]
+  },
+  {
+    "commit_id": "4e4c7a69",
+    "author_email": "kevin@deldycke.com",
+    "timestamp": "2026-04-21T12:55:57+02:00",
+    "message": "Auto-detect `type=UNPROCESSED` when `flag_value` has non-basic types",
+    "changed_functions": [
+      "Class2",
+      "test_type_from_flag_value",
+      "test_callable_flag_value_get_default_override",
+      "test_custom_type_flag_value_dual_options",
+      "Option",
+      "test_custom_type_flag_value_standalone_option"
+    ],
+    "src_files": [
+      "src/click/core.py"
+    ],
+    "test_files": [
+      "tests/test_options.py"
+    ]
+  }
+]

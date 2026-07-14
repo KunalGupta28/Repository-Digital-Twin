@@ -1,0 +1,95 @@
+import uuid
+import logging
+from typing import List, Dict, Any
+from neo4j import GraphDatabase, Driver
+from qdrant_client import QdrantClient
+from src.embeddings.embedder import Embedder
+
+logger = logging.getLogger("RDT.HybridRetriever")
+
+class HybridRetriever:
+    """
+    Merges semantic vector search (Qdrant) and structural dependency traversals (Neo4j)
+    to compile rich engineering code context.
+    """
+
+    def __init__(self, qdrant_host: str, qdrant_port: int, neo4j_uri: str, neo4j_auth: tuple, model_name: str = "all-MiniLM-L6-v2"):
+        self.qdrant_client = QdrantClient(host=qdrant_host, port=qdrant_port)
+        self.neo4j_driver: Driver = GraphDatabase.driver(neo4j_uri, auth=neo4j_auth)
+        self.embedder = Embedder(model_name=model_name)
+
+    def close(self):
+        self.neo4j_driver.close()
+
+    def retrieve(self, query: str, top_k: int = 5) -> List[Dict[str, Any]]:
+        """
+        Retrieves matching code entities and parses structural neighbors in Neo4j.
+        """
+        logger.info("Executing hybrid retrieval for: '%s'", query)
+        
+        # 1. Generate Query Vector
+        vector = self.embedder.embed_text(query)
+
+        # 2. Search Qdrant
+        response = self.qdrant_client.query_points(
+            collection_name="code_nodes",
+            query=vector,
+            limit=top_k
+        )
+        hits = response.points
+
+        logger.info("Qdrant retrieved %d matches.", len(hits))
+
+        retrieved_contexts = []
+        with self.neo4j_driver.session() as session:
+            for hit in hits:
+                payload = hit.payload
+                node_id = payload.get("node_id")
+                score = hit.score
+
+                # 3. Pull Neo4j neighbors context
+                logger.info("Querying Neo4j neighbors context for: %s (score: %.3f)", node_id, score)
+                
+                cypher = """
+                MATCH (f:Function {id: $id})
+                OPTIONAL MATCH (caller:Function)-[:CALLS]->(f)
+                OPTIONAL MATCH (f)-[:CALLS]->(callee:Function)
+                OPTIONAL MATCH (f)-[:DEFINED_IN]->(file:File)
+                RETURN f.id AS id,
+                       f.name AS name,
+                       f.start_line AS start_line,
+                       f.end_line AS end_line,
+                       collect(DISTINCT caller.id) AS callers,
+                       collect(DISTINCT callee.id) AS callees,
+                       file.id AS file_path
+                """
+                
+                result = session.run(cypher, id=node_id)
+                record = result.single()
+                
+                if record:
+                    context = {
+                        "id": record["id"],
+                        "name": record["name"],
+                        "start_line": record["start_line"],
+                        "end_line": record["end_line"],
+                        "file_path": record["file_path"],
+                        "callers": record["callers"],
+                        "callees": record["callees"],
+                        "score": score,
+                        "body_code": payload.get("body_code", "")
+                    }
+                    retrieved_contexts.append(context)
+                else:
+                    # Fallback to vector payload if Neo4j does not have record
+                    retrieved_contexts.append({
+                        "id": node_id,
+                        "name": payload.get("name", ""),
+                        "file_path": "",
+                        "callers": [],
+                        "callees": [],
+                        "score": score,
+                        "body_code": payload.get("body_code", "")
+                    })
+
+        return retrieved_contexts
