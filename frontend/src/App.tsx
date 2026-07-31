@@ -31,9 +31,49 @@ export default function App() {
   const [graphElements, setGraphElements] = useState<GraphElement[]>([]);
   const [selectedNode, setSelectedNode] = useState<string | null>(null);
   const [nodeImpact, setNodeImpact] = useState<any>(null);
+  
+  // Custom overlays
+  const [showOwnership, setShowOwnership] = useState(false);
+
+  // Time-travel / Timeline States
+  const [currentTargetNode, setCurrentTargetNode] = useState<string | null>(null);
+  const [commits, setCommits] = useState<any[]>([]);
+  const [currentCommitIndex, setCurrentCommitIndex] = useState<number>(-1);
+
+  // Architecture explainer states
+  const [archExplanation, setArchExplanation] = useState<string | null>(null);
+  const [fetchingArch, setFetchingArch] = useState(false);
 
   const containerRef = useRef<HTMLDivElement>(null);
   const cyRef = useRef<cytoscape.Core | null>(null);
+
+  // Helper to color nodes based on developer name hashing
+  const getDevColor = (name: string) => {
+    if (!name || name === "None") return "#4B5563"; // Default Gray
+    let hash = 0;
+    for (let i = 0; i < name.length; i++) {
+      hash = name.charCodeAt(i) + ((hash << 5) - hash);
+    }
+    const h = Math.abs(hash) % 360;
+    return `hsl(${h}, 70%, 45%)`;
+  };
+
+  // Fetch commits on mount
+  useEffect(() => {
+    const fetchCommits = async () => {
+      try {
+        const res = await fetch("http://localhost:8000/api/commits");
+        const data = await res.json();
+        if (data.commits && data.commits.length > 0) {
+          setCommits(data.commits);
+          setCurrentCommitIndex(data.commits.length - 1); // latest commit index by default
+        }
+      } catch (e) {
+        console.error("Failed to load commits timeline list: ", e);
+      }
+    };
+    fetchCommits();
+  }, []);
 
   // Default initial elements to show on load (mock dependency chain)
   useEffect(() => {
@@ -65,6 +105,10 @@ export default function App() {
           selector: "node",
           style: {
             "background-color": (ele: any) => {
+              if (showOwnership) {
+                const owner = ele.data("primary_owner");
+                return getDevColor(owner);
+              }
               const type = ele.data("type");
               if (type === "File") return "#4B5563"; // Gray
               if (type === "Class") return "#8B5CF6"; // Purple
@@ -115,11 +159,13 @@ export default function App() {
     cy.on("tap", "node", (evt) => {
       const node = evt.target;
       setSelectedNode(node.id());
+      setCurrentTargetNode(node.id());
       fetchNodeImpact(node.id());
+      setArchExplanation(null); // Clear rationale on node switch
     });
 
     cyRef.current = cy;
-  }, [graphElements]);
+  }, [graphElements, showOwnership]);
 
   // Handle Search Query submit
   const handleQuery = async () => {
@@ -137,6 +183,7 @@ export default function App() {
       // Try to fetch subgraph around the matched node from payload files
       if (data.affected_files && data.affected_files.length > 0) {
         const fileMatch = data.affected_files[0];
+        setCurrentTargetNode(fileMatch);
         fetchSubgraph(fileMatch);
       }
     } catch (e) {
@@ -147,11 +194,15 @@ export default function App() {
   };
 
   // Fetch Subgraph for visualization
-  const fetchSubgraph = async (nodeId: string) => {
+  const fetchSubgraph = async (nodeId: string, commitHash?: string) => {
     try {
-      const res = await fetch(`http://localhost:8000/api/graph/${encodeURIComponent(nodeId)}?depth=2`);
+      let url = `http://localhost:8000/api/graph/${encodeURIComponent(nodeId)}?depth=2`;
+      if (commitHash) {
+        url += `&commit_hash=${encodeURIComponent(commitHash)}`;
+      }
+      const res = await fetch(url);
       const data = await res.json();
-      if (data.elements && data.elements.length > 0) {
+      if (data.elements) {
         setGraphElements(data.elements);
       }
     } catch (e) {
@@ -167,6 +218,27 @@ export default function App() {
       setNodeImpact(data);
     } catch (e) {
       console.error("Failed to fetch node impact: ", e);
+    }
+  };
+
+  // Fetch LLM-based architecture explanation
+  const handleExplainArchitecture = async () => {
+    if (!selectedNode) return;
+    setFetchingArch(true);
+    setArchExplanation(null);
+    try {
+      const res = await fetch(`http://localhost:8000/api/architecture/${encodeURIComponent(selectedNode)}`);
+      const data = await res.json();
+      if (res.status === 200 && data.explanation) {
+        setArchExplanation(data.explanation);
+      } else {
+        setArchExplanation("Failed to generate architectural explanation: " + (data.detail || "Unknown error"));
+      }
+    } catch (e) {
+      console.error("Failed to generate explanation: ", e);
+      setArchExplanation("Network error generating explanation.");
+    } finally {
+      setFetchingArch(false);
     }
   };
 
@@ -229,8 +301,47 @@ export default function App() {
             <span style={{ ...styles.legendItem, borderLeftColor: "#0D9488" }}>Function (Teal)</span>
             <span style={{ ...styles.legendItem, borderLeftColor: "#EF4444" }}>Commit (Coral)</span>
             <span style={{ ...styles.legendItem, borderLeftColor: "#10B981" }}>Test (Green)</span>
+            <div style={{ marginTop: "8px", borderTop: "1px solid #374151", paddingTop: "8px" }}>
+              <label style={{ display: "flex", alignItems: "center", gap: "6px", cursor: "pointer", color: "#F59E0B" }}>
+                <input
+                  type="checkbox"
+                  checked={showOwnership}
+                  onChange={(e) => setShowOwnership(e.target.checked)}
+                  style={{ cursor: "pointer" }}
+                />
+                Developer Overlay
+              </label>
+            </div>
           </div>
+          
           <div ref={containerRef} style={styles.canvas} />
+
+          {/* Time-Travel Debugging Timeline Slider */}
+          {commits.length > 0 && (
+            <div style={styles.sliderContainer}>
+              <div style={styles.sliderLabelGroup}>
+                <span style={styles.sliderLabelTitle}>Time-Travel Debugging:</span>
+                <span style={styles.sliderLabelVal}>
+                  Commit {currentCommitIndex + 1}/{commits.length}: <code style={styles.commitCode}>{commits[currentCommitIndex]?.id}</code> - {commits[currentCommitIndex]?.message} ({new Date(commits[currentCommitIndex]?.timestamp).toLocaleDateString()})
+                </span>
+              </div>
+              <input
+                type="range"
+                min="0"
+                max={commits.length - 1}
+                value={currentCommitIndex}
+                onChange={(e) => {
+                  const idx = parseInt(e.target.value);
+                  setCurrentCommitIndex(idx);
+                  const hash = commits[idx].id;
+                  if (currentTargetNode) {
+                    fetchSubgraph(currentTargetNode, hash);
+                  }
+                }}
+                style={styles.slider}
+              />
+            </div>
+          )}
         </div>
 
         {/* Right Info Panels */}
@@ -285,8 +396,27 @@ export default function App() {
               {nodeImpact ? (
                 <div>
                   <div style={styles.impactMetric}>
+                    <strong>Primary Developer:</strong> <span style={{ color: "#F59E0B", fontWeight: 600 }}>{nodeImpact.primary_owner}</span> {nodeImpact.owner_percentage > 0 && `(Weight: ${Math.round(nodeImpact.owner_percentage * 100)}%)`}
+                  </div>
+                  <div style={styles.impactMetric}>
                     <strong>Calculated Risk Score:</strong> {Math.round(nodeImpact.risk_score * 100)}%
                   </div>
+
+                  <div style={{ marginBottom: "15px" }}>
+                    <button style={styles.explainBtn} onClick={handleExplainArchitecture} disabled={fetchingArch}>
+                      {fetchingArch ? "Analyzing Codebase..." : "Explain Architecture (LLM)"}
+                    </button>
+                  </div>
+
+                  {archExplanation && (
+                    <div style={styles.archPanel}>
+                      <h4 style={styles.sectionHeading}>Design & Historical Rationale</h4>
+                      <div style={styles.archExplanationText}>
+                        {archExplanation}
+                      </div>
+                    </div>
+                  )}
+
                   <strong>Static Callers / Blast Radius:</strong>
                   <ul style={styles.list}>
                     {nodeImpact.affected_functions.length > 0 ? (
@@ -568,5 +698,74 @@ const styles: Record<string, React.CSSProperties> = {
     color: "#9CA3AF",
     fontSize: "13px",
     padding: "20px"
+  },
+  sliderContainer: {
+    position: "absolute",
+    bottom: "20px",
+    left: "20px",
+    right: "20px",
+    zIndex: 10,
+    backgroundColor: "rgba(17, 24, 39, 0.9)",
+    border: "1px solid #374151",
+    borderRadius: "6px",
+    padding: "12px 16px",
+    display: "flex",
+    flexDirection: "column",
+    gap: "8px",
+    boxShadow: "0 10px 15px -3px rgba(0, 0, 0, 0.3)"
+  },
+  sliderLabelGroup: {
+    display: "flex",
+    justifyContent: "space-between",
+    fontSize: "11px",
+    color: "#9CA3AF",
+    fontFamily: "monospace"
+  },
+  sliderLabelTitle: {
+    color: "#0D9488",
+    fontWeight: "bold"
+  },
+  sliderLabelVal: {
+    color: "#F3F4F6"
+  },
+  commitCode: {
+    backgroundColor: "#1F2937",
+    color: "#10B981",
+    padding: "2px 4px",
+    borderRadius: "3px",
+    fontWeight: "bold"
+  },
+  slider: {
+    width: "100%",
+    cursor: "pointer",
+    accentColor: "#0D9488"
+  },
+  explainBtn: {
+    width: "100%",
+    backgroundColor: "#0D9488",
+    border: "none",
+    borderRadius: "4px",
+    color: "#FFFFFF",
+    padding: "8px 12px",
+    cursor: "pointer",
+    fontWeight: 600,
+    fontSize: "12px",
+    transition: "background-color 0.2s"
+  },
+  archPanel: {
+    backgroundColor: "#111827",
+    border: "1px solid #1F2937",
+    borderRadius: "4px",
+    padding: "10px",
+    marginBottom: "15px"
+  },
+  archExplanationText: {
+    fontSize: "12px",
+    lineHeight: "1.5",
+    color: "#D1D5DB",
+    whiteSpace: "pre-wrap",
+    maxHeight: "250px",
+    overflowY: "auto",
+    paddingRight: "5px"
   }
 };

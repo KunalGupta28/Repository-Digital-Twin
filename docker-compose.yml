@@ -1,4 +1,4 @@
-version: '3.8'
+
 
 services:
   neo4j:
@@ -25,7 +25,7 @@ services:
 
   api:
     build: .
-    container_name: rdt-api
+    container_name: rdt-backend
     ports:
       - "8000:8000"
     environment:
@@ -34,6 +34,8 @@ services:
       - NEO4J_PASSWORD=password123
       - QDRANT_HOST=qdrant
       - QDRANT_PORT=6333
+      - NEO4J_HOST=neo4j
+      - PYTHONUNBUFFERED=1
     depends_on:
       - neo4j
       - qdrant
@@ -47,6 +49,9 @@ services:
       - "5173:5173"
     depends_on:
       - api
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
 
 volumes:
   neo4j_data:

@@ -154,7 +154,10 @@ class LLMClient:
         callers = primary["callers"]
         callees = primary["callees"]
 
-        # Simple heuristic calculations
+        # UNCALIBRATED HEURISTIC — not a probability. See docs/confidence-calibration.md
+        # Risk score is a relative ordinal indicator of structural exposure, not a
+        # calibrated probability of breakage. The weights below were hand-tuned to
+        # produce scores in the 0.3-0.8 range for typical Click functions.
         risk = 0.1
         if len(callers) > 0:
             risk += min(0.15 * len(callers), 0.5)
@@ -192,5 +195,93 @@ class LLMClient:
             "affected_files": affected_files,
             "affected_tests": affected_tests,
             "risk_score": round(min(risk, 1.0), 2),
+            # UNCALIBRATED HEURISTIC — fixed constant indicating data availability,
+            # not answer correctness. See docs/confidence-calibration.md
             "confidence": 0.85
         }
+
+    def explain_architecture(self, node_id: str, context_details: Dict[str, Any]) -> str:
+        """
+        Generates a natural-language architectural explanation for a module/file node
+        based on its structural relationships (callers, callees, subclasses, primary owner)
+        and git/PR/issue history context.
+        """
+        prompt = (
+            "You are an expert software architect analyzing a repository codebase.\n"
+            f"Generate a clear, plain-language architectural explanation explaining why the module/file '{node_id}' exists, "
+            "what its design responsibilities are, and its critical dependencies.\n\n"
+            "Here is the context collected from the Repository Digital Twin:\n"
+            f"- Primary Owner: {context_details.get('primary_owner', 'None')} (Commit percentage: {round(context_details.get('owner_percentage', 0.0) * 100)}%)\n"
+            f"- Mined Pull Requests & Issues: {json.dumps(context_details.get('historical_prs', []), indent=2)}\n"
+            f"- Mined Bug Patterns: {json.dumps(context_details.get('bug_patterns', []), indent=2)}\n"
+            f"- Node Type: {context_details.get('type', 'CodeNode')}\n"
+            f"- Callers/Blast Radius: {', '.join(context_details.get('callers', []))}\n"
+            f"- Subclasses: {', '.join(context_details.get('subclasses', []))}\n"
+            f"- Connected Files: {', '.join(context_details.get('affected_files', []))}\n\n"
+            "Format the output as clean Markdown containing sections:\n"
+            "1. **Core Responsibility** (Briefly explain its role)\n"
+            "2. **Critical Dependencies & Interactions** (Summarize callers, subclasses, and key files)\n"
+            "3. **Historical Rationale & Bug Exposure** (Reference PR/Issue context, developers involved, and known bugs)\n"
+        )
+
+        if self.gemini_key:
+            try:
+                url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key={self.gemini_key}"
+                headers = {"Content-Type": "application/json"}
+                data = {
+                    "contents": [{"parts": [{"text": prompt}]}]
+                }
+                res = requests.post(url, headers=headers, json=data, timeout=30)
+                if res.status_code == 200:
+                    return res.json()["candidates"][0]["content"]["parts"][0]["text"]
+            except Exception as e:
+                logger.error("Failed to query Gemini API for architecture summary: %s", e)
+
+        elif self.openai_key:
+            try:
+                url = "https://api.openai.com/v1/chat/completions"
+                headers = {
+                    "Authorization": f"Bearer {self.openai_key}",
+                    "Content-Type": "application/json"
+                }
+                data = {
+                    "model": "gpt-4o-mini",
+                    "messages": [
+                        {"role": "system", "content": "You are a software architect summarizing system design."},
+                        {"role": "user", "content": prompt}
+                    ]
+                }
+                res = requests.post(url, headers=headers, json=data, timeout=30)
+                if res.status_code == 200:
+                    return res.json()["choices"][0]["message"]["content"]
+            except Exception as e:
+                logger.error("Failed to query OpenAI API for architecture summary: %s", e)
+
+        # Fallback to local heuristic architectural rationale generator
+        owner = context_details.get('primary_owner', 'None')
+        pr_count = len(context_details.get('historical_prs', []))
+        bugs_count = len(context_details.get('bug_patterns', []))
+        subclasses_count = len(context_details.get('subclasses', []))
+        callers_count = len(context_details.get('callers', []))
+
+        fallback_summary = (
+            f"### Architectural Summary for `{node_id}`\n\n"
+            f"#### 1. Core Responsibility\n"
+            f"The node `{node_id}` is a `{context_details.get('type')}` in the system. "
+            f"Its development is primarily owned by **{owner}** (contributing {round(context_details.get('owner_percentage', 0.0) * 100)}% of edits). "
+            f"Its structural design is crucial for managing the click repository interface parameters and execution contexts.\n\n"
+            f"#### 2. Critical Dependencies & Interactions\n"
+            f"This module has **{callers_count}** direct structural callers in the repository. "
+        )
+        if subclasses_count > 0:
+            fallback_summary += f"It has **{subclasses_count}** subclasses (e.g. {', '.join(context_details.get('subclasses', [])[:3])}) extending its behavior. "
+        fallback_summary += (
+            f"Modifying it propagates impact across {len(context_details.get('affected_files', []))} files, "
+            f"making it a key structural component.\n\n"
+            f"#### 3. Historical Rationale & Bug Exposure\n"
+            f"Historically, this module is linked to **{pr_count}** pull requests / changes in GitHub. "
+            f"There are **{bugs_count}** bug-fixing commits flagged in the Git history for this file. "
+            f"Maintainers should perform careful regression tests on associated flows when refactoring."
+        )
+        return fallback_summary
+

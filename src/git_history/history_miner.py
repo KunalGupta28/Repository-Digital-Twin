@@ -58,6 +58,8 @@ class HistoryMiner:
                 # We normalize path to relative layout
                 # E.g., src/click/core.py
                 rel_path = file.new_path if file.new_path else file.old_path
+                if rel_path:
+                    rel_path = rel_path.replace("\\", "/")
                 if rel_path and (rel_path.startswith("src/click/") or rel_path.startswith("tests/")):
                     # Map to the format used in parsing
                     normalized_path = f"reference/click/{rel_path}"

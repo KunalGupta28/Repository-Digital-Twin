@@ -6,7 +6,7 @@ import sys
 # Ensure workspace root is in sys.path
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../..")))
 
-from src.api.routes import index, query, impact
+from src.api.routes import index, query, impact, architecture
 
 app = FastAPI(
     title="Repository Digital Twin API",
@@ -27,6 +27,7 @@ app.add_middleware(
 app.include_router(index.router, prefix="/api")
 app.include_router(query.router, prefix="/api")
 app.include_router(impact.router, prefix="/api")
+app.include_router(architecture.router, prefix="/api")
 
 
 @app.get("/")

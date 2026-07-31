@@ -7,6 +7,8 @@ and batch-inserts nodes and edges into Neo4j using UNWIND Cypher templates.
 
 import os
 import sys
+import re
+import json
 import logging
 import argparse
 from dotenv import load_dotenv
@@ -81,6 +83,21 @@ def main() -> None:
     logger.info("Mined %d commits, %d developer profiles, %d modifications, %d co-changes.",
                 len(git_data["commits"]), len(git_data["developers"]), len(git_data["modifications"]), len(git_data["co_changes"]))
 
+    # 2.5 Ingest GitHub PRs and Issues
+    logger.info("Ingesting GitHub PR and Issue metadata...")
+    github_metadata_path = os.path.join(workspace_root, "docs", "github_metadata.json")
+    from src.git_history.github_miner import GitHubMiner
+    gh_miner = GitHubMiner(args.repo_path)
+    gh_miner.mine_github_metadata(git_data["commits"], github_metadata_path)
+
+    # Load the ingested metadata
+    try:
+        with open(github_metadata_path, "r", encoding="utf-8") as f:
+            gh_data = json.load(f)
+    except Exception as e:
+        logger.warning("Could not read github metadata file: %s. Using default empty.", e)
+        gh_data = {"prs": [], "issues": []}
+
     # 3. Connection and Loading into Neo4j
     uri = os.getenv("NEO4J_URI", "bolt://localhost:7687")
     user = os.getenv("NEO4J_USER", "neo4j")
@@ -106,7 +123,7 @@ def main() -> None:
         builder.batch_insert_nodes("Class", class_nodes)
         builder.batch_insert_nodes("Function", func_nodes)
 
-        # B. Insert Git Nodes
+        # B. Insert Git & GitHub Nodes
         commit_nodes = [
             {
                 "id": c["commit_id"],
@@ -132,7 +149,59 @@ def main() -> None:
         builder.batch_insert_nodes("Commit", commit_nodes)
         builder.batch_insert_nodes("Developer", dev_nodes)
 
-        # C. Resolve potential external Class/Function nodes references to prevent broken links
+        # Ingest PR and Issue nodes
+        pr_nodes = [
+            {
+                "id": pr["pr_id"],
+                "properties": {
+                    "pr_id": pr["pr_id"],
+                    "title": pr["title"],
+                    "body": pr["body"],
+                    "merged_at": pr["merged_at"],
+                    "url": pr["url"]
+                }
+            }
+            for pr in gh_data.get("prs", [])
+        ]
+        issue_nodes = [
+            {
+                "id": issue["issue_id"],
+                "properties": {
+                    "issue_id": issue["issue_id"],
+                    "title": issue["title"],
+                    "body": issue["body"],
+                    "state": issue["state"],
+                    "url": issue["url"]
+                }
+            }
+            for issue in gh_data.get("issues", [])
+        ]
+        builder.batch_insert_nodes("PR", pr_nodes)
+        builder.batch_insert_nodes("Issue", issue_nodes)
+
+        # C. Scan for Bug Patterns in Commits
+        bug_pattern_nodes = []
+        bug_matches_by_commit = {}  # commit_id -> bug_id
+        bug_keywords_regex = re.compile(r"\b(fix|bug|issue|crash|close|prevent)\b", re.IGNORECASE)
+
+        for c in git_data["commits"]:
+            commit_id = c["commit_id"]
+            msg = c["message"]
+            if bug_keywords_regex.search(msg):
+                bug_id = f"bug-{commit_id}"
+                bug_pattern_nodes.append({
+                    "id": bug_id,
+                    "properties": {
+                        "bug_id": bug_id,
+                        "message": msg,
+                        "commit_id": commit_id
+                    }
+                })
+                bug_matches_by_commit[commit_id] = bug_id
+        
+        builder.batch_insert_nodes("BugPattern", bug_pattern_nodes)
+
+        # D. Resolve potential external Class/Function nodes references to prevent broken links
         external_class_ids = set()
         for e in all_edges:
             if e["tgt_id"].startswith("external::"):
@@ -147,7 +216,7 @@ def main() -> None:
         ]
         builder.batch_insert_nodes("Class", external_nodes)
 
-        # D. Insert Code Relationships
+        # E. Insert Code Relationships
         # Group relationships by type for UNWIND batch insertion
         class_ids = {c["id"] for c in class_nodes}
         func_ids = {f["id"] for f in func_nodes}
@@ -167,7 +236,7 @@ def main() -> None:
         inherits_edges = [e for e in all_edges if e["type"] == "INHERITS_FROM"]
         builder.batch_insert_edges("INHERITS_FROM", "Class", "Class", inherits_edges)
 
-        # E. Insert Git Relationships
+        # F. Insert Git & GitHub Relationships
         # Developer modified file
         mod_edges = [
             {
@@ -182,6 +251,30 @@ def main() -> None:
         ]
         builder.batch_insert_edges("MODIFIED", "Developer", "File", mod_edges)
 
+        # Compute and insert Code Ownership
+        from collections import defaultdict
+        file_ownership = defaultdict(lambda: defaultdict(int))
+        for mod in git_data["modifications"]:
+            email = mod["email"]
+            file_path = mod["file_path"]
+            file_ownership[file_path][email] += 1
+
+        primary_owner_edges = []
+        for file_path, devs in file_ownership.items():
+            total_edits = sum(devs.values())
+            primary_email = max(devs, key=devs.get)
+            primary_edits = devs[primary_email]
+            percentage = round(primary_edits / total_edits, 2)
+            primary_owner_edges.append({
+                "src_id": primary_email,
+                "tgt_id": file_path,
+                "properties": {
+                    "commits_count": primary_edits,
+                    "percentage": percentage
+                }
+            })
+        builder.batch_insert_edges("PRIMARY_OWNER_OF", "Developer", "File", primary_owner_edges)
+
         # File co-changed with file
         co_change_edges = [
             {
@@ -192,6 +285,60 @@ def main() -> None:
             for c in git_data["co_changes"]
         ]
         builder.batch_insert_edges("CO_CHANGED_WITH", "File", "File", co_change_edges)
+
+        # Commit belongs to PR
+        belongs_to_edges = [
+            {
+                "src_id": pr["commit_hash"],
+                "tgt_id": pr["pr_id"]
+            }
+            for pr in gh_data.get("prs", [])
+            if pr.get("commit_hash")
+        ]
+        builder.batch_insert_edges("BELONGS_TO", "Commit", "PR", belongs_to_edges)
+
+        # PR closes Issue
+        closes_edges = []
+        for pr in gh_data.get("prs", []):
+            for issue_id in pr.get("closed_issues", []):
+                closes_edges.append({
+                    "src_id": pr["pr_id"],
+                    "tgt_id": issue_id
+                })
+        builder.batch_insert_edges("CLOSES", "PR", "Issue", closes_edges)
+
+        # Developer authored PR
+        authored_pr_batch = [
+            {
+                "author_username": pr["author"],
+                "pr_id": pr["pr_id"]
+            }
+            for pr in gh_data.get("prs", [])
+        ]
+        if authored_pr_batch:
+            query = """
+            UNWIND $batch AS row
+            MATCH (pr:PR {id: row.pr_id})
+            OPTIONAL MATCH (d:Developer)
+            WHERE toLower(d.name) = toLower(row.author_username) 
+               OR split(d.email, '@')[0] = toLower(row.author_username)
+            WITH pr, d
+            WHERE d IS NOT NULL
+            MERGE (d)-[:AUTHORED_PR]->(pr)
+            """
+            with builder.driver.session() as session:
+                session.run(query, batch=authored_pr_batch)
+
+        # File has bug pattern
+        has_bug_pattern_edges = []
+        for mod in git_data["modifications"]:
+            cid = mod["commit_id"]
+            if cid in bug_matches_by_commit:
+                has_bug_pattern_edges.append({
+                    "src_id": mod["file_path"],
+                    "tgt_id": bug_matches_by_commit[cid]
+                })
+        builder.batch_insert_edges("HAS_BUG_PATTERN", "File", "BugPattern", has_bug_pattern_edges)
 
         logger.info("Neo4j database seeding successfully completed.")
 
