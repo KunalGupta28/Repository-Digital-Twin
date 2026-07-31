@@ -2,8 +2,6 @@
 
 > A software intelligence engine that builds a queryable knowledge graph of a codebase — combining static analysis, git history, and semantic embeddings — to answer change-impact and architecture questions with evidence, not guesses.
 
-![Dashboard Preview Placeholder](docs/images/dashboard_screenshot_placeholder.png)
-*(Replace this path with your live dashboard screenshot in the future)*
 
 ---
 
