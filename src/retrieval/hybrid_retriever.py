@@ -27,8 +27,11 @@ class HybridRetriever:
         """
         logger.info("Executing hybrid retrieval for: '%s'", query)
         
-        # 1. Generate Query Vector
+        # 1. Generate Query Vector (optional in serverless without HF_TOKEN)
         vector = self.embedder.embed_text(query)
+
+        if vector is None:
+            return self._keyword_fallback(query, top_k=top_k)
 
         # 2. Search Qdrant
         response = self.qdrant_client.query_points(
@@ -92,4 +95,43 @@ class HybridRetriever:
                         "body_code": payload.get("body_code", "")
                     })
 
+        return retrieved_contexts
+
+    def _keyword_fallback(self, query: str, top_k: int = 5) -> List[Dict[str, Any]]:
+        """Fallback when embedding inference is unavailable: match Neo4j functions by tokens."""
+        import re
+        tokens = [t.lower() for t in re.findall(r"[A-Za-z_][A-Za-z0-9_]{2,}", query) if t.lower() not in {"what", "breaks", "change", "when", "this", "that", "with", "from", "the", "and", "for"}]
+        if not tokens:
+            tokens = ["main"]
+
+        cypher = """
+        MATCH (f:Function)
+        WHERE any(tok IN $tokens WHERE toLower(f.id) CONTAINS tok OR toLower(f.name) CONTAINS tok)
+        OPTIONAL MATCH (caller:Function)-[:CALLS]->(f)
+        OPTIONAL MATCH (f)-[:CALLS]->(callee:Function)
+        OPTIONAL MATCH (f)-[:DEFINED_IN]->(file:File)
+        RETURN f.id AS id,
+               f.name AS name,
+               f.start_line AS start_line,
+               f.end_line AS end_line,
+               f.body_code AS body_code,
+               collect(DISTINCT caller.id) AS callers,
+               collect(DISTINCT callee.id) AS callees,
+               file.id AS file_path
+        LIMIT $limit
+        """
+        retrieved_contexts = []
+        with self.neo4j_driver.session() as session:
+            for record in session.run(cypher, tokens=tokens, limit=top_k):
+                retrieved_contexts.append({
+                    "id": record["id"],
+                    "name": record["name"],
+                    "start_line": record["start_line"],
+                    "end_line": record["end_line"],
+                    "file_path": record["file_path"] or "",
+                    "callers": record["callers"],
+                    "callees": record["callees"],
+                    "score": 0.5,
+                    "body_code": record["body_code"] or ""
+                })
         return retrieved_contexts
