@@ -9,10 +9,11 @@ import sys
 import logging
 from dotenv import load_dotenv
 from neo4j import GraphDatabase
-from qdrant_client import QdrantClient
 
 # Ensure workspace root is in sys.path
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+
+from src.embeddings.vector_store import create_qdrant_client
 
 # Load environments
 load_dotenv()
@@ -58,7 +59,7 @@ def main() -> None:
     # 2. Query Qdrant
     logger.info("Querying Qdrant collection points count...")
     try:
-        client = QdrantClient(host=qdrant_host, port=qdrant_port)
+        client = create_qdrant_client(host=qdrant_host, port=qdrant_port)
         collections = client.get_collections().collections
         collection_names = [col.name for col in collections]
         

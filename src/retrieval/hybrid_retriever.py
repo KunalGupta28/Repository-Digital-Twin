@@ -1,9 +1,9 @@
 import uuid
 import logging
-from typing import List, Dict, Any
+from typing import List, Dict, Any, Optional
 from neo4j import GraphDatabase, Driver
-from qdrant_client import QdrantClient
 from src.embeddings.embedder import Embedder
+from src.embeddings.vector_store import create_qdrant_client
 
 logger = logging.getLogger("RDT.HybridRetriever")
 
@@ -13,8 +13,8 @@ class HybridRetriever:
     to compile rich engineering code context.
     """
 
-    def __init__(self, qdrant_host: str, qdrant_port: int, neo4j_uri: str, neo4j_auth: tuple, model_name: str = "all-MiniLM-L6-v2"):
-        self.qdrant_client = QdrantClient(host=qdrant_host, port=qdrant_port)
+    def __init__(self, qdrant_host: Optional[str], qdrant_port: Optional[int], neo4j_uri: str, neo4j_auth: tuple, model_name: str = "all-MiniLM-L6-v2"):
+        self.qdrant_client = create_qdrant_client(host=qdrant_host, port=qdrant_port)
         self.neo4j_driver: Driver = GraphDatabase.driver(neo4j_uri, auth=neo4j_auth)
         self.embedder = Embedder(model_name=model_name)
 

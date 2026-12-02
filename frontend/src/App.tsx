@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef } from "react";
 import cytoscape from "cytoscape";
 
+const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:8000";
+
 interface GraphElement {
   data: {
     id: string;
@@ -62,7 +64,7 @@ export default function App() {
   useEffect(() => {
     const fetchCommits = async () => {
       try {
-        const res = await fetch("http://localhost:8000/api/commits");
+        const res = await fetch(`${API_BASE}/api/commits`);
         const data = await res.json();
         if (data.commits && data.commits.length > 0) {
           setCommits(data.commits);
@@ -172,7 +174,7 @@ export default function App() {
     setLoading(true);
     setLlmResult(null);
     try {
-      const res = await fetch("http://localhost:8000/api/query", {
+      const res = await fetch(`${API_BASE}/api/query`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ question })
@@ -196,7 +198,7 @@ export default function App() {
   // Fetch Subgraph for visualization
   const fetchSubgraph = async (nodeId: string, commitHash?: string) => {
     try {
-      let url = `http://localhost:8000/api/graph/${encodeURIComponent(nodeId)}?depth=2`;
+      let url = `${API_BASE}/api/graph/${encodeURIComponent(nodeId)}?depth=2`;
       if (commitHash) {
         url += `&commit_hash=${encodeURIComponent(commitHash)}`;
       }
@@ -213,7 +215,7 @@ export default function App() {
   // Fetch specific node blast radius risk report
   const fetchNodeImpact = async (nodeId: string) => {
     try {
-      const res = await fetch(`http://localhost:8000/api/impact/${encodeURIComponent(nodeId)}`);
+      const res = await fetch(`${API_BASE}/api/impact/${encodeURIComponent(nodeId)}`);
       const data = await res.json();
       setNodeImpact(data);
     } catch (e) {
@@ -227,7 +229,7 @@ export default function App() {
     setFetchingArch(true);
     setArchExplanation(null);
     try {
-      const res = await fetch(`http://localhost:8000/api/architecture/${encodeURIComponent(selectedNode)}`);
+      const res = await fetch(`${API_BASE}/api/architecture/${encodeURIComponent(selectedNode)}`);
       const data = await res.json();
       if (res.status === 200 && data.explanation) {
         setArchExplanation(data.explanation);
@@ -247,7 +249,7 @@ export default function App() {
     setIndexing(true);
     setIndexStatus("Running...");
     try {
-      await fetch("http://localhost:8000/api/index", {
+      await fetch(`${API_BASE}/api/index`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ repo_path: "reference/click" })

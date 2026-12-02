@@ -1,18 +1,35 @@
+import os
 import uuid
 import logging
-from typing import List, Dict, Any
+from typing import List, Dict, Any, Optional
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, VectorParams, PointStruct
 
 logger = logging.getLogger("RDT.VectorStore")
+
+
+def create_qdrant_client(host: Optional[str] = None, port: Optional[int] = None) -> QdrantClient:
+    """
+    Creates a QdrantClient supporting both Qdrant Cloud (QDRANT_URL + QDRANT_API_KEY)
+    and local/Docker instances (QDRANT_HOST + QDRANT_PORT).
+    """
+    qdrant_url = os.getenv("QDRANT_URL")
+    qdrant_api_key = os.getenv("QDRANT_API_KEY")
+    if qdrant_url:
+        return QdrantClient(url=qdrant_url, api_key=qdrant_api_key)
+
+    resolved_host = host or os.getenv("QDRANT_HOST", "localhost")
+    resolved_port = port if port is not None else int(os.getenv("QDRANT_PORT", "6333"))
+    return QdrantClient(host=resolved_host, port=resolved_port)
+
 
 class VectorStore:
     """
     Client wrapper for Qdrant vector database operations.
     """
 
-    def __init__(self, host: str, port: int):
-        self.client = QdrantClient(host=host, port=port)
+    def __init__(self, host: Optional[str] = None, port: Optional[int] = None):
+        self.client = create_qdrant_client(host=host, port=port)
 
     def recreate_collection(self, collection_name: str, size: int = 384):
         """Creates or clears a collection with the specified vector dimensions."""

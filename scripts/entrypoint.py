@@ -38,20 +38,28 @@ def wait_for_neo4j_bolt(host: str, port: int = 7687, timeout: float = 120.0) -> 
 
 
 def main():
+    neo4j_uri = os.getenv("NEO4J_URI", "")
     neo4j_host = os.getenv("NEO4J_HOST", "localhost")
     neo4j_port = 7687
+    qdrant_url = os.getenv("QDRANT_URL", "")
     qdrant_host = os.getenv("QDRANT_HOST", "localhost")
     qdrant_port = int(os.getenv("QDRANT_PORT", "6333"))
 
-    print(f"Waiting for Neo4j ({neo4j_host}:{neo4j_port}) and Qdrant ({qdrant_host}:{qdrant_port}) to be ready...")
-    
-    if not wait_for_neo4j_bolt(neo4j_host, neo4j_port):
-        print("FATAL: Neo4j did not become available. Exiting.")
-        sys.exit(1)
-    
-    if not wait_for_port(qdrant_host, qdrant_port):
-        print("FATAL: Qdrant did not become available. Exiting.")
-        sys.exit(1)
+    if neo4j_uri.startswith(("neo4j+s://", "neo4j+ssc://", "bolt+s://")):
+        print(f"Using cloud Neo4j URI ({neo4j_uri}); skipping local bolt port wait.")
+    else:
+        print(f"Waiting for Neo4j ({neo4j_host}:{neo4j_port}) to be ready...")
+        if not wait_for_neo4j_bolt(neo4j_host, neo4j_port):
+            print("FATAL: Neo4j did not become available. Exiting.")
+            sys.exit(1)
+
+    if qdrant_url.startswith("https://"):
+        print(f"Using cloud Qdrant URL ({qdrant_url}); skipping local port wait.")
+    else:
+        print(f"Waiting for Qdrant ({qdrant_host}:{qdrant_port}) to be ready...")
+        if not wait_for_port(qdrant_host, qdrant_port):
+            print("FATAL: Qdrant did not become available. Exiting.")
+            sys.exit(1)
 
     print("Database engines are online. Starting ingestion pipeline...")
 
